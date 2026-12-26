@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Result calculator | Marksheet</title>
+  <link rel="icon" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="home.html"><img src="assets/images/logo.svg" alt="" width="28"> Marksheet</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link active" aria-current=page href="home.html">Calculator</a></li><li class="nav-item"><a class="nav-link" href="about.html">About</a></li><li class="nav-item"><a class="nav-link" href="contact.html">Feedback</a></li></ul></div>
+    </div>
+  </nav>
+  <main class="container tw-py-8">
+
+<h1>Work out a semester result</h1>
+<p class="lede">Enter marks out of 100. You need at least 50 in every subject to pass.</p>
+<div class="desk">
+  <form id="resultForm" novalidate>
+    <div class="tw-grid tw-gap-3 sm:tw-grid-cols-2 tw-mb-4">
+      <label>Student name<input class="form-control" id="name" autocomplete="off"></label>
+      <label>Register number<input class="form-control" id="reg" autocomplete="off" placeholder="6 to 15 letters or digits"></label>
+    </div>
+    <div id="subjects"></div>
+    <div id="message" class="alert alert-danger d-none" role="alert"></div>
+    <div class="tw-flex tw-flex-wrap tw-gap-2">
+      <button class="btn btn-ink" type="submit">Save result</button>
+      <button class="btn btn-outline-secondary" type="button" id="addSubject">Add subject</button>
+      <button class="btn btn-link" type="reset">Reset form</button>
+    </div>
+  </form>
+  <aside class="slip" aria-live="polite">
+    <h2>Result slip</h2>
+    <p id="slipName">Name appears here</p>
+    <dl><dt>Total</dt><dd id="total">0</dd><dt>Percentage</dt><dd id="percent">0.00%</dd><dt>Grade</dt><dd id="grade">-</dd></dl>
+    <div id="stamp" class="stamp">Waiting for marks</div>
+  </aside>
+</div>
+<section class="tw-mt-10">
+  <div class="tw-flex tw-flex-wrap tw-justify-between tw-items-end tw-gap-3">
+    <h2>Saved results</h2>
+    <label>Search<input class="form-control" id="search" type="search" placeholder="Name or register number"></label>
+  </div>
+  <div id="saved" class="alert alert-success d-none" role="status"></div>
+  <div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th>Register no.</th><th>Name</th><th>Percentage</th><th>Result</th><th></th></tr></thead>
+    <tbody id="records"></tbody></table></div>
+  <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#clearModal">Delete all results</button>
+</section>
+<div class="modal fade" id="clearModal" tabindex="-1" aria-labelledby="clearTitle" aria-hidden="true"><div class="modal-dialog"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title fs-5" id="clearTitle">Delete all results?</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body">This removes every saved result from this browser.</div>
+  <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep them</button><button class="btn btn-danger" id="clearAll" data-bs-dismiss="modal">Delete all</button></div>
+</div></div></div>
+  </main>
+  <footer class="site-footer"><div class="container">Marksheet, a student result calculator. Records stay in your browser.</div></footer>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback | Marksheet</title>
+  <link rel="icon" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="home.html"><img src="assets/images/logo.svg" alt="" width="28"> Marksheet</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="home.html">Calculator</a></li><li class="nav-item"><a class="nav-link" href="about.html">About</a></li><li class="nav-item"><a class="nav-link active" aria-current=page href="contact.html">Feedback</a></li></ul></div>
+    </div>
+  </nav>
+  <main class="container tw-py-8">
+
+<h1>Send feedback</h1>
+<p class="lede">Tell us what worked and what did not. Feedback is saved in this browser only.</p>
+<div class="row g-4">
+  <form class="col-12 col-lg-6" id="feedbackForm" novalidate>
+    <label class="tw-block tw-mb-3">Name<input class="form-control" id="fbName"></label>
+    <label class="tw-block tw-mb-3">Email<input class="form-control" id="fbEmail" type="email"></label>
+    <label class="tw-block tw-mb-3">Message<textarea class="form-control" id="fbText" rows="5" maxlength="500"></textarea></label>
+    <div id="fbAlert" class="alert d-none" role="alert"></div>
+    <button class="btn btn-ink">Save feedback</button>
+  </form>
+  <section class="col-12 col-lg-6"><h2>Saved feedback</h2><ul id="fbList" class="list-group"></ul></section>
+</div>
+  </main>
+  <footer class="site-footer"><div class="container">Marksheet, a student result calculator. Records stay in your browser.</div></footer>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

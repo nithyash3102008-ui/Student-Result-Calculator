@@ -1,0 +1,58 @@
+/* Theme variables */
+:root { --board:#17403a; --paper:#f4f7f5; --ink:#14201e; --marigold:#e8a317; --redpen:#b3261e; --rule:#b9cbc4; }
+body { min-height:100vh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font-family:"Segoe UI",system-ui,sans-serif; }
+main { flex:1; }
+h1,h2,.navbar-brand { font-family:Georgia,"Times New Roman",serif; }
+.lede { max-width:60ch; }
+.site-nav { background:var(--board); border-bottom:4px solid var(--marigold); }
+.site-nav .nav-link.active { text-decoration:underline; text-decoration-color:var(--marigold); text-underline-offset:6px; }
+.site-footer { background:var(--board); color:#fff; padding:1.25rem 0; }
+.btn-ink { background:var(--board); color:#fff; transition:background .2s, transform .1s; }
+.btn-ink:hover, .btn-ink:focus-visible { background:var(--ink); color:#fff; }
+.btn-ink:active { transform:scale(.97); }
+/* CSS Grid: form beside result slip */
+.desk { display:grid; grid-template-columns:minmax(0,1fr); gap:2rem; align-items:start; }
+@media (min-width:900px) { .desk { grid-template-columns:minmax(0,2fr) minmax(0,1fr); } .slip { position:sticky; top:1rem; } }
+/* Flexbox: one subject row */
+.subject { display:flex; gap:.5rem; margin-bottom:.75rem; }
+.subject .subject-name { flex:2; min-width:0; }
+.subject .subject-mark { flex:1; min-width:0; }
+/* Ruled marksheet */
+.slip { background:#fff repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px); border-top:8px solid var(--board); padding:1rem 1.25rem 1.5rem; }
+.slip dl { display:grid; grid-template-columns:1fr auto; row-gap:.5rem; }
+.slip dd { margin:0; font:700 1.5rem Georgia,serif; }
+.stamp { display:inline-block; border:3px double currentColor; padding:.35rem 1rem; transform:rotate(-4deg); font-weight:700; }
+.stamp.pass { color:var(--board); animation:press .3s ease-out; }
+.stamp.fail { color:var(--redpen); animation:press .3s ease-out; }
+@keyframes press { from { transform:scale(1.5) rotate(-4deg); opacity:0; } }
+.board { background:#fff; border:1px solid var(--rule); }
+.board .carousel-item { padding:2rem 16%; min-height:11rem; }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+
+/* ---------- Glassmorphism theme ---------- */
+:root { --paper:#111a3a; --ink:#f3f6ff; --marigold:#ffc857; --redpen:#ff9aa2; --glass:rgba(255,255,255,.09); --edge:rgba(255,255,255,.22); }
+body { background:var(--paper); color:var(--ink); }
+/* Colour behind the glass, so there is something to blur */
+body::before { content:""; position:fixed; inset:0; z-index:-1;
+  background:radial-gradient(circle at 12% 18%, #6d4aff 0 12%, transparent 34%),
+             radial-gradient(circle at 88% 30%, #0fa3a3 0 14%, transparent 38%),
+             radial-gradient(circle at 45% 95%, #c2417a 0 10%, transparent 36%), var(--paper); }
+.site-nav, .site-footer, #resultForm, .slip, main > section, .board, .card, #feedbackForm, .modal-content {
+  background:var(--glass); border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 12px 32px rgba(5,8,30,.28), inset 0 1px 0 rgba(255,255,255,.14); }
+.site-nav { border-width:0 0 1px; }
+.site-footer { border-width:1px 0 0; }
+#resultForm, .slip, main > section, .board, .card, #feedbackForm, .modal-content { border-radius:1.25rem; }
+#resultForm, main > section, #feedbackForm { padding:1.5rem; }
+.card { --bs-card-bg:var(--glass); --bs-card-border-color:var(--edge); }
+.table { --bs-table-bg:transparent; }
+.list-group { --bs-list-group-bg:var(--glass); --bs-list-group-border-color:var(--edge); }
+.form-control { background:rgba(8,12,40,.35); border-color:var(--edge); }
+.form-control:focus { background:rgba(8,12,40,.55); border-color:var(--marigold); box-shadow:0 0 0 .2rem rgba(255,200,87,.3); }
+.btn-ink { background:var(--marigold); color:#1a1430; font-weight:600; }
+.btn-ink:hover, .btn-ink:focus-visible { background:#ffd985; color:#1a1430; }
+.stamp.pass { color:#8ff0c4; }
+/* Solid fallback where blur is unsupported */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .site-nav, #resultForm, .slip, main > section, .board, .card, #feedbackForm, .modal-content { background:#222c55; } }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Marksheet</title>
+  <link rel="icon" href="assets/images/logo.svg">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="home.html"><img src="assets/images/logo.svg" alt="" width="28"> Marksheet</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="home.html">Calculator</a></li><li class="nav-item"><a class="nav-link active" aria-current=page href="about.html">About</a></li><li class="nav-item"><a class="nav-link" href="contact.html">Feedback</a></li></ul></div>
+    </div>
+  </nav>
+  <main class="container tw-py-8">
+
+<h1>How the calculator works</h1>
+<p class="lede">A small tool for checking a semester result without a spreadsheet.</p>
+<div id="steps" class="carousel slide board">
+  <div class="carousel-inner"><div class="carousel-item active"><h2>Enter</h2><p>Type each subject mark. The slip updates as you type.</p></div><div class="carousel-item"><h2>Check</h2><p>Missing or out-of-range values are explained before anything is saved.</p></div><div class="carousel-item"><h2>Keep</h2><p>Saved results remain after you close the tab.</p></div></div>
+  <button class="carousel-control-prev" data-bs-target="#steps" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Previous</span></button>
+  <button class="carousel-control-next" data-bs-target="#steps" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Next</span></button>
+</div>
+<div class="row g-4 tw-mt-4">
+  <div class="col-12 col-lg-7"><h2>Grade scale</h2><table class="table"><thead><tr><th>Grade</th><th>Percentage</th></tr></thead><tbody><tr><td>O</td><td>91 to 100</td></tr><tr><td>A+</td><td>81 to below 91</td></tr><tr><td>A</td><td>71 to below 81</td></tr><tr><td>B+</td><td>61 to below 71</td></tr><tr><td>B</td><td>56 to below 61</td></tr><tr><td>C</td><td>50 to below 56</td></tr><tr><td>U</td><td>Below 50, or any subject below 50</td></tr></tbody></table></div>
+  <div class="col-12 col-lg-5"><div class="card"><div class="card-body"><h2 class="card-title fs-4">Your data</h2><p class="card-text">Everything is stored with LocalStorage on this device. Nothing is sent to a server.</p><a class="btn btn-ink" href="home.html">Calculate a result</a></div></div></div>
+</div>
+  </main>
+  <footer class="site-footer"><div class="container">Marksheet, a student result calculator. Records stay in your browser.</div></footer>
+  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

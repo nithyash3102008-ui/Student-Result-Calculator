@@ -1,0 +1,28 @@
+PASS  Empty form is rejected
+PASS  Total 375, 75.00%, grade A
+PASS  Mark above 100 blocks result
+PASS  One mark below 50 fails
+PASS  Result saved to table
+PASS  Result persists after reload
+PASS  Search filters records
+PASS  Add subject
+PASS  Remove subject
+PASS  Delete one record
+PASS  Delete-all modal works
+PASS  Nav to About
+PASS  Carousel advances
+PASS  Empty feedback rejected
+PASS  Bad email rejected
+PASS  Feedback saved as plain text
+PASS  Feedback deleted
+PASS  home mobile: no sideways scroll
+PASS  about mobile: no sideways scroll
+PASS  contact mobile: no sideways scroll
+PASS  home tablet: no sideways scroll
+PASS  about tablet: no sideways scroll
+PASS  contact tablet: no sideways scroll
+PASS  home desktop: no sideways scroll
+PASS  about desktop: no sideways scroll
+PASS  contact desktop: no sideways scroll
+PASS  Mobile menu opens
+PASS  No JavaScript errors
