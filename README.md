@@ -2,7 +2,7 @@
 
 A responsive web application that calculates semester results from subject marks and keeps them in the browser.
 
-**Live site:** https://nithyash3102008-ui.github.io/Student-Result-Calculator/
+**Live site:** https://student-result-calculator-o2b3.onrender.com/home.html
 
 ## Features
 - Live result slip with total, percentage, grade and pass or fail status
